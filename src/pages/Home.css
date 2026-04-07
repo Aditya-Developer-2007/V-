@@ -1,0 +1,391 @@
+/* =========================================
+   Hero
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, #0C1B33 0%, #0F2952 50%, #0C3A6B 100%);
+  color: white;
+  padding: 80px 24px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  min-height: 80vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(14,165,233,0.12) 0%, transparent 70%);
+}
+
+.hero-inner {
+  max-width: 620px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14,165,233,0.15);
+  border: 1px solid rgba(14,165,233,0.3);
+  color: #7DD3FC;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.highlight {
+  background: linear-gradient(135deg, #38BDF8, #06B6D4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #CBD5E1;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.hero-actions .btn-outline {
+  border-color: rgba(255,255,255,0.3);
+  color: white;
+}
+.hero-actions .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+.hero-trust {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-trust span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+/* =========================================
+   Hero Visual Cards
+   ========================================= */
+.hero-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.price-card, .alert-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 20px 24px;
+  width: 320px;
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+.floating-slow {
+  animation: float 5.5s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.price-card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 14px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #E2E8F0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.price-row:last-of-type { border-bottom: none; }
+
+.price-bad {
+  font-weight: 700;
+  color: #FCA5A5;
+  text-decoration: line-through;
+}
+.price-good {
+  font-weight: 700;
+  color: #6EE7B7;
+  font-size: 16px;
+}
+.price-savings {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(16,185,129,0.15);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6EE7B7;
+  text-align: center;
+}
+
+.alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.alert-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.alert-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FCA5A5;
+  margin-bottom: 4px;
+}
+.alert-sub {
+  font-size: 12px;
+  color: #94A3B8;
+  line-height: 1.5;
+}
+
+/* =========================================
+   Stats
+   ========================================= */
+.stats-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* =========================================
+   Features
+   ========================================= */
+.features-section {
+  padding: 80px 0;
+  background: var(--surface-2);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-header h2 { font-size: 2rem; margin-bottom: 8px; }
+.section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.feature-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.feature-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+.feature-link:hover { gap: 8px; }
+
+/* =========================================
+   Mission
+   ========================================= */
+.mission-section {
+  background: var(--surface);
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+
+.mission-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+
+.mission-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.mission-text h2 { font-size: 1.75rem; margin-bottom: 12px; }
+.mission-text > p { color: var(--text-secondary); margin-bottom: 28px; }
+
+.mission-points {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mission-point {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.mission-point div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mission-point strong { font-size: 15px; }
+.mission-point span { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+.mission-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mission-badge {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  text-align: center;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.mission-badge span { font-size: 28px; }
+.mission-badge strong { font-size: 14px; }
+.mission-badge small { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer {
+  background: var(--text-primary);
+  color: #94A3B8;
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.footer-inner strong { color: white; }
+.footer-team { font-size: 13px; }
+.footer-tech { font-size: 12px; color: #475569; }
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 1024px) {
+  .hero { flex-direction: column; text-align: center; gap: 40px; min-height: auto; padding: 60px 24px; }
+  .hero-inner { max-width: 100%; }
+  .hero-actions { justify-content: center; }
+  .hero-trust { justify-content: center; }
+  .hero-visual { align-items: center; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .mission-inner { grid-template-columns: 1fr; }
+  .mission-badges { flex-direction: row; justify-content: center; }
+}
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.2rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .price-card, .alert-card { width: 100%; max-width: 360px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
